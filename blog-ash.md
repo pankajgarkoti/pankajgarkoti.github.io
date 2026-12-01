@@ -62,7 +62,7 @@ The fork default is still the reply-only integration. The execution work is on b
 
 ## The beta, and how to try it
 
-`v0.1.1-beta` is scoped and opt-in. There has been no public announcement. It contains the local hybrid+CNN router, the redacted sink through either stock hooks or the fork's native hooks, the reply-only v0.1 agent loop with bounded context, the policy gate at L0 to L3, opaque interactive events and the offline e2e harness. Twelve PRs landed on top of the earlier router and data work. The full unittest suite on that tree ran 154 tests.
+`v0.1.1-beta` is scoped and opt-in. There has been no public announcement. It contains the local hybrid+CNN router, the redacted sink through either stock hooks or the fork's native hooks, the agent loop with bounded context and full L1+ execution authority, the policy gate at L0 to L3, opaque interactive events and the offline e2e harness. Twelve PRs landed on top of the earlier router and data work. The full unittest suite on that tree ran 154 tests.
 
 The lightweight path uses stock hooks:
 
