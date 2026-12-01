@@ -37,6 +37,9 @@ A month-by-month map of systems I built: [Engineering Evolution Timeline](/timel
 
 ## Articles
 
+[ash: a shell that knows when to stop being a shell](/blog-ash)<br>
+*ash · December 2026*
+
 [Open threads: how the mAGI agent keeps track of what is still open](/blog-magi-open-threads)<br>
 *mAGI · November 2026*
 
