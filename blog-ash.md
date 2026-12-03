@@ -87,4 +87,4 @@ export ASH_AGENT_ENABLED=1
 source /path/to/ash/ash/ash.zsh
 ```
 
-There is a 112 second launch film in the README. One continuous shell session, not a slide deck.
+Then type a command. Then ask a question.
