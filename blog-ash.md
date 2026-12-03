@@ -55,11 +55,17 @@ The messages array is append only. Earlier bytes never change, so provider cachi
 
 The binary is one stripped C file of 3,284,968 bytes, about 10 MB peak RSS. No Python, Node, Electron, daemon or model server at runtime.
 
-## It has been driven, not just built
+## How it works
 
-The final build passed 339 C unit checks, 20 smoke tests, router parity 408 out of 408, the zsh pty suite 75 successful, 0 failures, 3 skips, and 219 Python tests. Every large change was then used in the playground with real provider turns.
+An accepted line goes to the local router. A command leaves the line alone. A question becomes one bounded provider call. The provider gets a messages array: the system prompt, standing instructions, your earlier turns, tool results and the new question. Elements are appended, never rewritten, so earlier bytes stay identical and provider caching can hit.
 
-A red build went green and committed itself. An image reached the wire as a media part. A long command returned control to the prompt and reported completion later. A tool call produced a final answer on the next turn. Failures went into a quirks file and several were fixed. That is how the loop got good.
+The model answers in four tags. `reply:` is shown. `propose:` runs byte for byte in `/bin/sh`. `state:` is logged. `done` stops the loop, except after a tool call: the loop takes one more pass so the agent has to state the result. Output is capped. The prior window holds 48 elements and 131,072 characters. Images become media parts on the wire. Failed provider calls get bounded recovery in the same turn.
+
+A proposal that runs too long becomes a background job. It gets a shell id, a PID and an output file. The prompt comes back immediately. When the job finishes, its completion is injected into the next turn as an ordinary user element. Nothing is dropped.
+
+Standing instructions load from global scope through parent directories down to the current directory. Commands that touch nested paths bring in that directory's instructions too. Skills are just `SKILL.md` files. The system prompt tells the agent to find them and read them with the shell.
+
+There is no scheduler, planner, subagent layer or tool registry. The loop, the router, the transcript and the shell are one binary.
 
 ## Where it stands
 
