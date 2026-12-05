@@ -40,6 +40,9 @@ A month-by-month map of systems I built: [Engineering Evolution Timeline](/timel
 [ash: a shell that knows when to stop being a shell](/blog-ash)<br>
 *ash · December 2026*
 
+[Zero router misclassifications: measurement, exclusion rules, and byte-exact export](/blog-ash-router)<br>
+*ash · December 2026*
+
 [Open threads: how the mAGI agent keeps track of what is still open](/blog-magi-open-threads)<br>
 *mAGI · November 2026*
 
