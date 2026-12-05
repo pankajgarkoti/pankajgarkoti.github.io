@@ -1,10 +1,10 @@
 ---
 layout: default
-title: "Zero router misclassifications: measurement, exclusion rules, and byte-exact export"
+title: "How I got a shell router to zero mistakes"
 canonical: https://pankajgarkoti.github.io/blog-ash-router
 ---
 
-# Zero router misclassifications: measurement, exclusion rules, and byte-exact export
+# How I got a shell router to zero mistakes
 
 *December 2026*
 

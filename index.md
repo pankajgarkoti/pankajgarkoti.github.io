@@ -37,7 +37,7 @@ A month-by-month map of systems I built: [Engineering Evolution Timeline](/timel
 
 ## Articles
 
-[Zero router misclassifications: measurement, exclusion rules, and byte-exact export](/blog-ash-router)<br>
+[How I got a shell router to zero mistakes](/blog-ash-router)<br>
 *ash · December 2026*
 
 [ash: a shell that knows when to stop being a shell](/blog-ash)<br>
