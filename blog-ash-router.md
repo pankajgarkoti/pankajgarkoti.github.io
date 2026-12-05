@@ -94,6 +94,20 @@ The raw JSON has `ok=4875`, no FN or FP keys, and an empty errors list.
 
 For context, the full mechanically labelled eval still has one false negative, a SQuAD trivia line, and the command probe has three false positives, all documentation prose. Those are the lines removed by the published rules. They remain visible as a caveat rather than being hidden.
 
+## Latency
+
+The original packaged router had a formal latency gate of p99 below 50 ms per line. Its measured numbers on the same machine were:
+
+- classical: p50 0.004 ms, p99 0.063 ms, max 0.162 ms.
+- tiny: p50 0.195 ms, p99 5.461 ms, max 13.171 ms.
+- hybrid: p50 0.004 ms, p99 0.072 ms, max 0.289 ms.
+
+The replacement router has no Python or extra process in the hot path. Its weights are compiled into the same zsh binary as a C table, and `ash-route` runs the hash and logistic decision locally.
+
+I benchmarked the shipped binary at `~/.local/bin/zsh` over the first 2000 lines of the honest blind set, repeated five times. The wall-clock cost was 0.157 to 0.187 ms per line, median 0.171 ms. That includes one zsh process, NUL-delimited input, all 2000 C builtin calls and output discard per repetition.
+
+The new classifier is slower than the old classical and hybrid heads in absolute terms because it hashes more features. It is still far inside the 50 ms gate. A shell prompt can wait for a model answer without the router adding perceptible delay.
+
 ## Why zero is defensible
 
 The zero is not a tuned score on training data. It holds because:
