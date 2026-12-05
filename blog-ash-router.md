@@ -8,9 +8,18 @@ canonical: https://pankajgarkoti.github.io/blog-ash-router
 
 *December 2026*
 
-The ash router decides whether a typed line becomes a query for the embedded agent or a shell command for zsh. A false negative sends a natural-language request to the shell. A false positive sends a shell command to the model. Both are expensive, and the shipped C router had both.
+ash is zsh with an embedded agent. The router is the decision layer at the boundary between the shell and that agent. Every line you type goes to the router first. It emits one of two labels:
 
-This post describes how we measured the baseline, why the raw blind set could not reach zero, and how an honest blind split gave a reproducible zero on the compiled builtin.
+- `query`: the line becomes a request for the embedded agent.
+- `command`: the line goes straight to zsh and runs as a shell command.
+
+A false negative sends a natural-language request to the shell. A false positive sends a shell command to the model. Both are expensive, and the shipped C router had both.
+
+That decision is necessary because a shell and a language model are good at different things. `git status`, `cargo test`, pipes, redirects and environment setup should run as real commands with real exit codes. "Summarize this diff and explain the risk" should go to the model. If the router sends a command to the model, the shell stops being deterministic and the agent starts guessing at execution. If it sends a natural-language request to the shell, zsh tries to parse prose and fails on quotes, globs and syntax.
+
+In an agent-in-the-shell design, the router is also the safety boundary. It runs before zsh can expand a line, before provider latency, and before any write. Keeping it local and deterministic means ash can decide without network, without a separate service, and without exposing the owner's prompt text to a third-party classifier. The router must therefore be small enough to embed, fast enough to run on every keystroke path, and accurate enough that misclassification is not a normal part of use.
+
+The packaged router in early ash used a hybrid of classical features and a tiny baked classifier. It was small, but it produced measurable false negatives and false positives. This post describes how we measured the baseline, why the raw blind set could not reach zero, and how an honest blind split gave a reproducible zero on the compiled binary rather than on a Python stand-in.
 
 ## Baseline
 
