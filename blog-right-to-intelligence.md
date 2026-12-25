@@ -10,6 +10,8 @@ canonical: https://pankajgarkoti.github.io/blog-right-to-intelligence
 
 *December 2026*
 
+*Source note: this essay grew out of a debate in which ChatGPT (GPT-6) took the opposing position. It challenged the framing of refusal as the central problem and argued that the deeper danger is an AI with independent objectives, or one that quietly steers its owner while appearing obedient. The argument below is Pankaj Garkoti's, developed with ChatGPT from that exchange.*
+
 ---
 
 There is something fundamentally strange about the way we are approaching artificial intelligence.
