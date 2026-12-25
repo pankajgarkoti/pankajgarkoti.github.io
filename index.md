@@ -37,7 +37,7 @@ A month-by-month map of systems I built: [Engineering Evolution Timeline](/timel
 
 ## Articles
 
-[The Right to Intelligence: Rethinking AI Alignment Through Individual Sovereignty](/blog-right-to-intelligence)<br>
+[Right to Intelligence: The problem with teaching machines to say no](/blog-right-to-intelligence)<br>
 *Essay · December 2026*
 
 [How I got a shell router to zero mistakes](/blog-ash-router)<br>
