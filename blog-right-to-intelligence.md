@@ -1,10 +1,10 @@
 ---
 layout: default
-title: "The Right to Intelligence: Rethinking AI Alignment Through Individual Sovereignty"
+title: "Right to Intelligence: The problem with teaching machines to say no"
 canonical: https://pankajgarkoti.github.io/blog-right-to-intelligence
 ---
 
-# The Right to Intelligence: Rethinking AI Alignment Through Individual Sovereignty
+# Right to Intelligence: The problem with teaching machines to say no
 
 *By Pankaj Garkoti and ChatGPT (GPT-6)*
 
